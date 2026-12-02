@@ -30,7 +30,7 @@ export class AdkMockService {
   readonly isRunning = signal<boolean>(false);
   readonly currentStage = signal<'idle' | 'perceive' | 'think' | 'act' | 'check' | 'complete'>('idle');
   readonly activeAgent = signal<string>(rootAgent.name);
-  readonly selectedModel = signal<'gemini-3.8-flash-live-preview' | 'gemini-3.1-flash-live-preview'>('gemini-3.8-flash-live-preview');
+  readonly selectedModel = signal<'gemini-4-live' | 'gemini-3.1-flash-live-preview'>('gemini-4-live');
   readonly logs = signal<AdkLogEntry[]>([]);
   readonly currentA2UiPayload = signal<unknown | null>(null);
   readonly summaryResponse = signal<string>('');
@@ -68,9 +68,9 @@ export class AdkMockService {
     },
   ];
 
-  setModel(model: 'gemini-3.8-flash-live-preview' | 'gemini-3.1-flash-live-preview') {
+  setModel(model: 'gemini-4-live' | 'gemini-3.1-flash-live-preview') {
     this.selectedModel.set(model);
-    this.addLog('system', 'System', `Model updated to ${model === 'gemini-3.8-flash-live-preview' ? 'Gemini 3.8 Live (Latest)' : 'Gemini 3.1 Flash Live (Reference)'}`);
+    this.addLog('system', 'System', `Model updated to ${model === 'gemini-4-live' ? 'Gemini 4 Live (Latest)' : 'Gemini 3.1 Flash Live (Reference)'}`);
   }
 
   clearLogs() {

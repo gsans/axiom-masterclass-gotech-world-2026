@@ -11,7 +11,7 @@
 | **User / Operator** | `#E2E8F0` (Soft Slate Pill) | `#1E293B` (Dark Slate) | **Maya (Operator)** · Voice (`16kHz PCM`) + Linear Triage |
 | **Frontend (UI Plane)** | `#DBEAFE` (Pastel Blue) | `#1D4ED8` (Royal Blue) | **Mission Control (Angular 21)** · `GeminiLiveAudioService` · `AudioPulse` · `Decision Inbox` · `LoggerConsole` |
 | **Backend & Agents** | `#FCE7F3` / `#FAD2CF` (Pastel Coral) | `#881337` (Deep Rose) | **FastAPI Control Plane (`server.py`)** · **Gemini Live Bridge (`gemini_live_bridge.py`)** · **Claude Agent Worker (`claude-agent-sdk`)** · **Stage 2 Reviewer (`Codex`)** |
-| **AI Models** | `#DCFCE7` (Pastel Mint Green) | `#14532D` (Forest Green) | **Gemini 3.8 Live (`gemini-3.8-flash-live-preview`)** · **Claude Sonnet/Opus** · **OpenAI Codex (`CODEX_MODEL`)** |
+| **AI Models** | `#DCFCE7` (Pastel Mint Green) | `#14532D` (Forest Green) | **Gemini 4 Live (`gemini-4-live`)** · **Claude Sonnet/Opus** · **OpenAI Codex (`CODEX_MODEL`)** |
 | **Tools, Sandboxes & Oracles** | `#FEF3C7` (Pastel Amber/Yellow) | `#78350F` (Warm Brown) | **2-Layer Skill Cascade (`can_use_tool`)** · **MCP Elicitation Gate** · **Isolated Git Worktree** · **Stage 1 Deterministic Oracles** |
 | **State & Ledger** | `#E5E7EB` (Neutral Gray Card) | `#1F2937` (Charcoal) | **Governance Ledger (`fences.json`)** · **Layer 1 `.claude/skills/*/SKILL.md`** |
 | **Verified Output** | `#2563EB` (Solid Primary Blue) | `#FFFFFF` (White) | **Verified Worktree Diff / PR (`sample-repo`)** |
@@ -36,7 +36,7 @@
   │  BLUE CARD (#DBEAFE):                         │
   │  Mission Control (Angular 21)                 │
   │  ───────────────────────────────────────────  │
-  │  • Header: Gemini 3.8 Live Pill + AudioPulse  │      ●─── [ WS /ws/live/{id} · 16k/24k PCM + Narration ] ───● (To Lane 2 Bridge)
+  │  • Header: Gemini 4 Live Pill + AudioPulse  │      ●─── [ WS /ws/live/{id} · 16k/24k PCM + Narration ] ───● (To Lane 2 Bridge)
   │  • Left:   Decision Inbox (N6-A-01)           │
   │  • Right:  4 Single-Flow Workspace Tabs       │      ●─── [ HTTP SSE /api/factory/run · AG-UI Events   ] ───● (To Lane 2 Server)
   │  • Bottom: Live Debug Console (`app-logger`)  │
@@ -83,8 +83,8 @@
 
   ┌──────────────────────────────────────┐                  ┌─────────────────────────────────────────────────────────────────┐
   │  MINT GREEN CARD (#DCFCE7):          │                  │  AMBER CARD (#FEF3C7):                                          │
-  │  Gemini 3.8 Live API (`v1beta`)      │                  │  Two-Layer Skill & MCP Cascade (`ADR-004`)                      │
-  │  • `gemini-3.8-flash-live-preview`   │                  │  • Layer 1 (Trusted): `.claude/skills/*/SKILL.md` (0 Friction)  │
+  │  Gemini 4 Live API (`v1beta`)      │                  │  Two-Layer Skill & MCP Cascade (`ADR-004`)                      │
+  │  • `gemini-4-live`   │                  │  • Layer 1 (Trusted): `.claude/skills/*/SKILL.md` (0 Friction)  │
   │    (Fallback: `3.1-flash-live`)      │                  │  • Layer 2 (Quarantined): Pauses on `SOFT_TRIPWIRE` (`FENCE-001`)│
   │  • Native Audio + Transcription      │                  │  • `PROMOTE_TO_SKILL` -> Compiles new Layer 1 `SKILL.md`        │
   └──────────────────────────────────────┘                  └────────────────────────────────┬────────────────────────────────┘
@@ -188,7 +188,7 @@ flowchart TB
   Maya(["Maya (Operator)<br/>Voice · Screen · Triage"]):::userNode
 
   subgraph Lane1["Lane 1 · Frontend (Angular 21 Mission Control)"]
-    UI["Mission Control (Angular 21)<br/>• Gemini 3.8 Live Pill + AudioPulse<br/>• Decision Inbox (N6-A-01)<br/>• 4 Focused Workspace Tabs"]:::frontendNode
+    UI["Mission Control (Angular 21)<br/>• Gemini 4 Live Pill + AudioPulse<br/>• Decision Inbox (N6-A-01)<br/>• 4 Focused Workspace Tabs"]:::frontendNode
     Logger["Live Debug Console (app-logger)<br/>• Deduplicated Frame Counts<br/>• Conversations / Tools / Errors"]:::frontendNode
   end
 
@@ -201,7 +201,7 @@ flowchart TB
   end
 
   subgraph Lane3["Lane 3 · AI Models"]
-    GeminiLive["Gemini 3.8 Live API (v1beta)<br/>(gemini-3.8-flash-live-preview)<br/>• 16kHz In / 24kHz Out + Transcripts"]:::modelNode
+    GeminiLive["Gemini 4 Live API (v1beta)<br/>(gemini-4-live)<br/>• 16kHz In / 24kHz Out + Transcripts"]:::modelNode
     ClaudeLLM["Claude Sonnet / Opus<br/>(Coding Model)"]:::modelNode
     CodexLLM["OpenAI Codex (CODEX_MODEL)<br/>(Cross-Vendor Reviewer)"]:::modelNode
   end
@@ -237,10 +237,10 @@ If you paste a prompt into an external visual diagram renderer to match the two 
 >
 > Organize the canvas into **4 distinct role-colored lanes**:
 > 1. **Left Lane (User & Frontend — Pastel Blue `#DBEAFE`, text `#1D4ED8`):**
->    - Top oval pill (`#E2E8F0`): **"Maya (Operator)"** connected downward via label `"Voice · screen · triage"` to **"Mission Control (Angular 21 frontend)"** (`Gemini 3.8 Live Pill`, `AudioPulse`, `Decision Inbox`, `Live Debug Console`).
+>    - Top oval pill (`#E2E8F0`): **"Maya (Operator)"** connected downward via label `"Voice · screen · triage"` to **"Mission Control (Angular 21 frontend)"** (`Gemini 4 Live Pill`, `AudioPulse`, `Decision Inbox`, `Live Debug Console`).
 >    - Bottom yellow card (`#FEF3C7`): **"Antigravity / Claude SDK Worktree Worker"** connected via dashed line `"Decision cards"` from Mission Control.
 > 2. **Center Container Zone (`#F8F9FA` rounded box labeled `"Axiom Python Control Plane (FastAPI)"`):**
->    - Top Mint Green card (`#DCFCE7`, text `#14532D`): **"Gemini 3.8 Live API (`gemini-3.8-flash-live-preview` · v1beta)"** connected via `"Live stream (16k/24k PCM)"` to the center Coral card.
+>    - Top Mint Green card (`#DCFCE7`, text `#14532D`): **"Gemini 4 Live API (`gemini-4-live` · v1beta)"** connected via `"Live stream (16k/24k PCM)"` to the center Coral card.
 >    - Center Coral card (`#FAD2CF`, text `#881337`): **"FastAPI + Gemini Live Bridge (`server.py` · `gemini_live_bridge.py`)"**, receiving two horizontal connectors from Mission Control: `"WebSocket · audio / narration (N6-A-01)"` and `"HTTP SSE · AG-UI cards"`.
 >    - Bottom Neutral Gray card (`#E5E7EB`, text `#1F2937`): **"Governance Ledger (`fences.json` + `.claude/skills/`)"** connected below the FastAPI card.
 > 3. **Right Lane (Tools & Reviewer — Pastel Amber `#FEF3C7` and Pastel Coral `#FAD2CF`):**

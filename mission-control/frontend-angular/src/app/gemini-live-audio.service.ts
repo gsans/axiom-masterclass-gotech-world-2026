@@ -1,5 +1,5 @@
 /**
- * Angular 21 AudioWorklet + WebSocket Service for Gemini 3.8 Live.
+ * Angular 21 AudioWorklet + WebSocket Service for Gemini 4 Live.
  *
  * Combines production audio & session primitives from:
  *  1. `kazunori279/live-translator`:
@@ -58,7 +58,7 @@ export class GeminiLiveAudioService {
 
   connectionState = signal<'DISCONNECTED' | 'CONNECTING' | 'CONNECTED'>('DISCONNECTED');
   liveMode = signal<string>('GEMINI_3_8_LIVE');
-  selectedModel = signal<string>('gemini-3.8-flash-live-preview');
+  selectedModel = signal<string>('gemini-4-live');
   selectedVoice = signal<string>('Puck');
   availableVoices = signal<Record<string, string>>({
     Puck: 'Upbeat',
@@ -273,7 +273,7 @@ export class GeminiLiveAudioService {
 
   /**
    * Sends realtime media chunks (e.g. `image/jpeg` frames from Screen Capture or Webcam)
-   * over the active Gemini 3.8 Live WebSocket (`gsans/gemini-3-live-angular` pattern).
+   * over the active Gemini 4 Live WebSocket (`gsans/gemini-3-live-angular` pattern).
    */
   sendRealtimeInput(chunks: Array<{ mimeType: string; data: string }>): void {
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN || !chunks.length) return;
@@ -299,7 +299,7 @@ export class GeminiLiveAudioService {
   }
 
   /**
-   * Sends a narration cue over Gemini 3.8 Live so the voice copilot speaks main actions and responses.
+   * Sends a narration cue over Gemini 4 Live so the voice copilot speaks main actions and responses.
    */
   narrate(text: string, force = false): void {
     if (!force && !this.narrationEnabled()) return;

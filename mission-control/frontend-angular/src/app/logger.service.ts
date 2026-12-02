@@ -1,5 +1,5 @@
 /**
- * NgRx Store-Backed Structured Streaming Logger Service for Gemini 3.8 Live & Mission Control.
+ * NgRx Store-Backed Structured Streaming Logger Service for Gemini 4 Live & Mission Control.
  *
  * Adapted from https://github.com/gsans/gemini-3-live-angular/blob/js-genai/src/app/logging/logger.service.ts:
  *  - `src/app/logging/logger-actions.ts` (`LoggerActions`)

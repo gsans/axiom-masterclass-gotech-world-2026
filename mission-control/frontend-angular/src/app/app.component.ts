@@ -339,7 +339,7 @@ export class AppComponent implements OnInit, OnDestroy {
       const stream = await this.webcamService.start();
       this.changeActiveVideoStream(stream);
       if (stream) {
-        this.pushAgEvent('📷 Webcam stream active (streaming JPEG frames to Gemini 3.8 Live)');
+        this.pushAgEvent('📷 Webcam stream active (streaming JPEG frames to Gemini 4 Live)');
       }
     }
   }
@@ -357,7 +357,7 @@ export class AppComponent implements OnInit, OnDestroy {
       const stream = await this.screenCaptureService.start();
       this.changeActiveVideoStream(stream);
       if (stream) {
-        this.pushAgEvent('🖥️ Screen capture active (streaming JPEG frames to Gemini 3.8 Live)');
+        this.pushAgEvent('🖥️ Screen capture active (streaming JPEG frames to Gemini 4 Live)');
       }
     }
   }
@@ -490,11 +490,11 @@ export class AppComponent implements OnInit, OnDestroy {
       onEvent: (msg: GeminiLiveEnvelope) => {
         if (msg.type === 'sessionReady') {
           this.pushAgEvent(
-            `🟢 Gemini 3.8 Live Connected (${msg.model} · Voice: ${msg.voice} · ${msg.mode})`
+            `🟢 Gemini 4 Live Connected (${msg.model} · Voice: ${msg.voice} · ${msg.mode})`
           );
         }
         if (msg.interrupted) {
-          this.pushAgEvent('🛑 Gemini 3.8 Live Barge-In Interruption (Audio buffer flushed)');
+          this.pushAgEvent('🛑 Gemini 4 Live Barge-In Interruption (Audio buffer flushed)');
         }
         if (msg.inputTranscription?.text && msg.inputTranscription.finished) {
           this.store.dispatch(
@@ -525,7 +525,7 @@ export class AppComponent implements OnInit, OnDestroy {
             void this.sendResumeSignal(
               dec,
               'GEMINI_3_8_LIVE_VOICE',
-              `Voice command via Gemini 3.8 Live (${dec})`
+              `Voice command via Gemini 4 Live (${dec})`
             );
           }
         }

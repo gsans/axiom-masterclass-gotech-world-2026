@@ -782,9 +782,9 @@ async def run_factory_sse(request: Request) -> StreamingResponse:
                     if target_file_label != "FACTORY_PROOF.md":
                         target_abs = wt_root / target_file_label
                         target_abs.parent.mkdir(parents=True, exist_ok=True)
-                        comp_list = ", ".join(synthesized_components) or "Mission Control, ADK Backend, Gemini 3.8 Live, MCP Gate"
+                        comp_list = ", ".join(synthesized_components) or "Mission Control, ADK Backend, Gemini 4 Live, MCP Gate"
                         if target_file_label.endswith(".py"):
-                            comp_items = ",\n    ".join(json.dumps(c) for c in (synthesized_components or ["Mission Control", "FastAPI ADK", "Gemini 3.8 Live"]))
+                            comp_items = ",\n    ".join(json.dumps(c) for c in (synthesized_components or ["Mission Control", "FastAPI ADK", "Gemini 4 Live"]))
                             flow_items = ",\n    ".join(json.dumps(f) for f in (synthesized_flows or [user_prompt]))
                             target_abs.write_text(
                                 f'"""\n{synthesized_pr_title}\n\nTask Specification:\n{user_prompt}\n"""\n\n'
@@ -1029,7 +1029,7 @@ async def run_factory_sse(request: Request) -> StreamingResponse:
 
 @app.get("/api/live/config")
 async def get_gemini_live_config() -> dict[str, Any]:
-    """Returns Gemini 3.8 Live voice whitelist, Interactions API model, and active configuration."""
+    """Returns Gemini 4 Live voice whitelist, Interactions API model, and active configuration."""
     api_key = os.getenv("GOOGLE_API_KEY", "").strip() or os.getenv("GEMINI_API_KEY", "").strip()
     has_key = bool(api_key and not api_key.startswith("your-") and not api_key.startswith("AIza..."))
     return {
@@ -1137,7 +1137,7 @@ async def synthesize_whiteboard_to_pr(payload: WhiteboardSynthesizePayload) -> d
         else:
             diagram_context = (
                 "Axiom Mission Control Architecture: Angular 21 Frontend -> FastAPI ADK Backend "
-                "-> Gemini 3.8 Live + Interactions API -> Isolated Git Worktree -> Stage 1/2 Verified PR."
+                "-> Gemini 4 Live + Interactions API -> Isolated Git Worktree -> Stage 1/2 Verified PR."
             )
 
     if has_key:
@@ -1202,7 +1202,7 @@ async def synthesize_whiteboard_to_pr(payload: WhiteboardSynthesizePayload) -> d
                 or [
                     "Mission Control (Angular 21)",
                     "FastAPI Control Plane",
-                    "Gemini 3.8 Live + Interactions API",
+                    "Gemini 4 Live + Interactions API",
                     "Isolated Git Worktree",
                     "Verified PR Gate",
                 ],
@@ -1238,7 +1238,7 @@ async def synthesize_whiteboard_to_pr(payload: WhiteboardSynthesizePayload) -> d
             "Maya Operator (Voice · Screen · Mobile Camera)",
             "Mission Control (Angular 21 Frontend)",
             "ADK / FastAPI Control Plane",
-            "Gemini 3.8 Live & Interactions API",
+            "Gemini 4 Live & Interactions API",
             "MCP Quarantined Gate (FENCE-001)",
             "Stage 1/2 Reviewer Agent -> Verified PR",
         ],
@@ -1256,7 +1256,7 @@ async def synthesize_whiteboard_to_pr(payload: WhiteboardSynthesizePayload) -> d
 @app.websocket("/ws/live/{session_id}")
 async def gemini_live_websocket(websocket: WebSocket, session_id: str) -> None:
     """
-    Bidirectional 16kHz PCM AudioWorklet <-> Gemini 3.8 Live WebSocket endpoint
+    Bidirectional 16kHz PCM AudioWorklet <-> Gemini 4 Live WebSocket endpoint
     with GoAway session rotation and automatic MCP elicitation gate triggering.
     """
     async def _on_voice_decision(decision: str, notes: str) -> dict[str, Any]:

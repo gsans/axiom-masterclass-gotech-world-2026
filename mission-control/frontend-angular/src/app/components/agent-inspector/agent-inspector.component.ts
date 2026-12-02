@@ -395,7 +395,7 @@ import { AdkLogEntry } from '../../../agent/adk-mock.service';
 export class AgentInspectorComponent {
   currentStage = input<'idle' | 'perceive' | 'think' | 'act' | 'check' | 'complete'>('idle');
   activeAgent = input<string>('adk_root_orchestrator');
-  selectedModel = input<string>('gemini-3.8-flash-live-preview');
+  selectedModel = input<string>('gemini-4-live');
   logs = input<AdkLogEntry[]>([]);
 
   isStagePassed(stage: 'perceive' | 'think' | 'act' | 'check'): boolean {

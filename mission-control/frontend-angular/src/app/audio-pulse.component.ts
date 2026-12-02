@@ -1,5 +1,5 @@
 /**
- * Real-time 3-bar Audio Pulse Visualizer for Gemini 3.8 Live.
+ * Real-time 3-bar Audio Pulse Visualizer for Gemini 4 Live.
  *
  * Adapted from https://github.com/gsans/gemini-3-live-angular (`src/app/audio-pulse/audio-pulse.component.ts`):
  *  - Renders 3 vertical pill bars driven by RMS volume (`[volume]`) and connection state (`[active]`).

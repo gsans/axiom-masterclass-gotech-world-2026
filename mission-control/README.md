@@ -97,7 +97,7 @@ Other things to explore: **Whiteboard to PR** turns a sketch from your webcam, a
 
 ## What's real and what's scripted
 
-* **Real:** the Git worktrees, the gate, the five deterministic checks, the reviewer (Gemini), voice (Gemini Live) and the Markdown copilot.
+* **Real:** the Git worktrees, the gate, the five deterministic checks, the reviewer (Gemini), voice (Gemini 4 Live) and the Markdown copilot.
 * **Scripted by default:** the coding agent. Without an Anthropic key it writes prepared changes, so every run is free and repeatable.
 
 To use a real Claude agent, add `ANTHROPIC_API_KEY` to `.env` and restart the backend. Each run is capped at $0.50 (`AXIOM_HARD_BUDGET_USD`). The Safety, Secrets and Budget buttons are designed for the scripted agent, because a real model may refuse to write `eval()` or a key in the first place.

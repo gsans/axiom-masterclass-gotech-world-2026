@@ -19,7 +19,7 @@ export const appConfig: ApplicationConfig = {
     provideStoreDevtools({
       maxAge: 50,
       logOnly: false,
-      name: 'Axiom Mission Control (Gemini 3.8 Live)',
+      name: 'Axiom Mission Control (Gemini 4 Live)',
     }),
   ],
 };

@@ -24,7 +24,7 @@ How Mission Control is built, for engineers who want to read the code or reuse a
 | Backend | FastAPI + Uvicorn, Server-Sent Events, WebSockets | 0.162 | `backend/server.py` |
 | Coding worker | Claude Agent SDK (headless Claude Code) | 0.2.174 | `server.py` → `run_factory_sse` |
 | Tool protocol | MCP, in-process SDK server (MCP Python SDK underneath) | 2.3 | `server.py` → `create_sdk_mcp_server` |
-| Voice | Gemini Live API via `google-genai`, AudioWorklets | 3.0 | `backend/gemini_live_bridge.py`, `gemini-live-audio.service.ts` |
+| Voice | Gemini 4 Live (`gemini-4-live`) via `google-genai`, AudioWorklets | 3.0 | `backend/gemini_live_bridge.py`, `gemini-live-audio.service.ts` |
 | Reviewer, copilot, whiteboard | Gemini Interactions API (`client.aio.interactions.create`) | | `worktree_harness.py`, `server.py` |
 | Isolation | `git worktree` sibling lanes | | `worktree_harness.py` → `WorktreeHarness` |
 | Rendering | `marked` (GFM) through Angular's sanitizer | 16.4.1 | `src/app/markdown.pipe.ts` |
@@ -72,6 +72,7 @@ The browser never holds the Google key. Audio goes through the backend:
 - **Backend.** `client.aio.live.connect` with audio responses, input and output transcription, a prebuilt voice, and context-window compression. See `gemini_live_bridge.py`.
 - **Long sessions.** When the server sends `GoAway`, the bridge opens the next session first, drains the old one, and replays a ring buffer of recent mic audio, so a session rotation isn't heard.
 - **Voice as control.** Transcripts are scanned for "approve", "reject and harden" and "promote to skill". A match resolves the same `asyncio.Future` as the button.
+- **Gate vocabulary.** On Gemini 4 Live, input transcription gets a `custom_vocabulary` of the gate phrases ("approve", "reject and harden", "promote to skill", "FENCE-001" and a few more), so spoken decisions are recognised more reliably. It is sent only when the model is `gemini-4*` and the installed SDK supports the field.
 - **Fallback.** `GEMINI_LIVE_MODEL` is tried first, then `GEMINI_LIVE_FALLBACK_MODEL`.
 
 ## Verification: deterministic first, model second

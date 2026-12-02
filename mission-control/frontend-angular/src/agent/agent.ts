@@ -121,7 +121,7 @@ export const metricsSubAgent = new LlmAgent({
  */
 export const rootAgent = new LlmAgent({
   name: 'adk_root_orchestrator',
-  model: 'gemini-3.8-flash-live-preview',
+  model: 'gemini-4-live',
   description: 'Root coordinator agent for gemini-4-adk-live-angular. Orchestrates tools, sub-agents, and A2UI generation.',
   instruction: `You are a helpful root assistant that coordinates specialized agents and tools.
 - For time and city queries, delegate to the time specialist or call getCurrentTime.

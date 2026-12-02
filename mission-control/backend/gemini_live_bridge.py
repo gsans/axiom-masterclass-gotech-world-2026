@@ -1,9 +1,10 @@
 """
-Gemini 3.8 Live Voice Relay & GoAway Session Manager for Axiom Mission Control.
+Gemini 4 Live Voice Relay & GoAway Session Manager for Axiom Mission Control.
 
 Adapted from kazunori279/live-translator (`app/main.py` & `app/translator_agent/agent.py`)
 following production Gemini Live API best practices:
-  - Targets `gemini-3.8-flash-live-preview` (configurable via `GEMINI_LIVE_MODEL` / client setup)
+  - Targets `gemini-4-live` (configurable via `GEMINI_LIVE_MODEL` / client setup)
+  - Custom transcription vocabulary for the gate commands on Gemini 4 Live (`GATE_VOCABULARY`)
   - 16kHz PCM upstream (`audio/pcm;rate=16000`) & 24kHz PCM downstream (`inlineData`)
   - Input & Output audio transcription (`types.AudioTranscriptionConfig()`)
   - Whitelisted 30 prebuilt voices (`Puck`, `Aoede`, `Kore`, `Charon`, etc.)
@@ -31,10 +32,30 @@ from google.genai import types
 
 logger = logging.getLogger("axiom.gemini_live")
 
-GEMINI_LIVE_MODEL = os.getenv("GEMINI_LIVE_MODEL", "gemini-3.8-flash-live-preview")
+GEMINI_LIVE_MODEL = os.getenv("GEMINI_LIVE_MODEL", "gemini-4-live")
 GEMINI_LIVE_FALLBACK_MODEL = os.getenv(
     "GEMINI_LIVE_FALLBACK_MODEL", "gemini-3.1-flash-live-preview"
 )
+
+# Biases speech recognition toward the words that resolve the human gate (Gemini 4 Live only).
+GATE_VOCABULARY = [
+    "approve",
+    "approve exception",
+    "reject and harden",
+    "promote to skill",
+    "FENCE-001",
+    "worktree",
+    "Mission Control",
+    "chaos probe",
+    "blast radius",
+]
+
+
+def _input_transcription_config(model: str) -> types.AudioTranscriptionConfig:
+    """Adds the gate vocabulary on Gemini 4 Live when the installed SDK supports it."""
+    if model.startswith("gemini-4") and "custom_vocabulary" in types.AudioTranscriptionConfig.model_fields:
+        return types.AudioTranscriptionConfig(custom_vocabulary=GATE_VOCABULARY)
+    return types.AudioTranscriptionConfig()
 
 SETUP_TIMEOUT_SEC = 5.0
 CONNECT_TIMEOUT_SEC = 10.0
@@ -122,7 +143,7 @@ def parse_live_setup(raw: str) -> LiveSetupConfig:
 
 def build_mission_control_instruction(setup: LiveSetupConfig) -> str:
     return (
-        "You are the Axiom Software Factory Voice Adjudicator running on Gemini 3.8 Live. "
+        "You are the Axiom Software Factory Voice Adjudicator running on Gemini 4 Live. "
         f"Active Capital Mandate: {setup.mandate_id}. Active Operator Lens: {setup.lens}. "
         "Your role is concise, high-precision voice copilot for an industrial software control plane. "
         "When you receive a message starting with '[NARRATION CUE]:', speak the requested cue verbatim "
@@ -283,7 +304,7 @@ async def handle_gemini_live_ws(
     on_voice_decision: Callable[[str, str], Awaitable[dict[str, Any]]],
 ) -> None:
     """
-    Bridges browser 16kHz PCM AudioWorklet stream + text prompts to Gemini 3.8 Live API
+    Bridges browser 16kHz PCM AudioWorklet stream + text prompts to Gemini 4 Live API
     with GoAway session rotation and automatic MCP elicitation gate triggering.
     """
     await websocket.accept()
@@ -293,7 +314,7 @@ async def handle_gemini_live_ws(
         setup_raw = await asyncio.wait_for(websocket.receive_text(), timeout=SETUP_TIMEOUT_SEC)
         setup = parse_live_setup(setup_raw)
     except asyncio.TimeoutError:
-        logger.debug("No setup frame within %.1fs; using default Gemini 3.8 Live setup", SETUP_TIMEOUT_SEC)
+        logger.debug("No setup frame within %.1fs; using default Gemini 4 Live setup", SETUP_TIMEOUT_SEC)
     except WebSocketDisconnect:
         return
 
@@ -366,11 +387,11 @@ async def handle_gemini_live_ws(
                     decision = detect_voice_decision(text)
                     workflow_cmd = detect_voice_workflow_command(text)
                     reply = (
-                        f"[Gemini 3.8 Live Sim · {setup.voice}] Heard: '{text}'."
+                        f"[Gemini 4 Live Sim · {setup.voice}] Heard: '{text}'."
                     )
                     voice_decision_payload = None
                     if decision:
-                        res = await on_voice_decision(decision, f"Gemini 3.8 Live WS ('{text}')")
+                        res = await on_voice_decision(decision, f"Gemini 4 Live WS ('{text}')")
                         reply += f" Triggered {decision} ({res.get('status', 'ok')})."
                         voice_decision_payload = {
                             "decision": decision,
@@ -500,7 +521,7 @@ async def handle_gemini_live_ws(
                         )
                     decision = detect_voice_decision(text)
                     if decision:
-                        res = await on_voice_decision(decision, f"Gemini 3.8 Live Text ('{text}')")
+                        res = await on_voice_decision(decision, f"Gemini 4 Live Text ('{text}')")
                         await websocket.send_text(
                             json.dumps(
                                 {
@@ -533,7 +554,7 @@ async def handle_gemini_live_ws(
                     trigger_tokens=25600,
                     sliding_window=types.SlidingWindow(target_tokens=12800),
                 ),
-                input_audio_transcription=types.AudioTranscriptionConfig(),
+                input_audio_transcription=_input_transcription_config(active_model),
                 output_audio_transcription=types.AudioTranscriptionConfig(),
                 speech_config=types.SpeechConfig(
                     voice_config=types.VoiceConfig(
@@ -600,6 +621,7 @@ async def handle_gemini_live_ws(
                                 GEMINI_LIVE_FALLBACK_MODEL,
                             )
                             active_model = GEMINI_LIVE_FALLBACK_MODEL
+                            cfg = _build_config()
                             conn = client.aio.live.connect(model=active_model, config=cfg)
                             session = await asyncio.wait_for(
                                 conn.__aenter__(), timeout=CONNECT_TIMEOUT_SEC
@@ -675,7 +697,7 @@ async def handle_gemini_live_ws(
                                 if decision:
                                     input_transcript_buffer.clear()
                                     res = await on_voice_decision(
-                                        decision, f"Gemini 3.8 Live Audio ('{joined_input.strip()}')"
+                                        decision, f"Gemini 4 Live Audio ('{joined_input.strip()}')"
                                     )
                                     envelope["voiceDecision"] = {
                                         "decision": decision,
@@ -694,7 +716,7 @@ async def handle_gemini_live_ws(
                                     output_transcript_buffer.clear()
                                     res = await on_voice_decision(
                                         model_decision,
-                                        f"Gemini 3.8 Live Model Confirmation ('{joined_output.strip()}')",
+                                        f"Gemini 4 Live Model Confirmation ('{joined_output.strip()}')",
                                     )
                                     if res.get("status") == "resumed":
                                         envelope["voiceDecision"] = {

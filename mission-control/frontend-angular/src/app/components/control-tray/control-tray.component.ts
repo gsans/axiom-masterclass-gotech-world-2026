@@ -29,7 +29,7 @@ import { PresetPrompt } from '../../../agent/adk-mock.service';
             (ngModelChange)="onModelChange($event)"
             class="model-select"
           >
-            <option value="gemini-3.8-flash-live-preview">Gemini 3.8 Live (Latest)</option>
+            <option value="gemini-4-live">Gemini 4 Live (Latest)</option>
             <option value="gemini-3.1-flash-live-preview">Gemini 3.1 Flash Live (Reference)</option>
           </select>
         </div>
@@ -383,11 +383,11 @@ import { PresetPrompt } from '../../../agent/adk-mock.service';
 })
 export class ControlTrayComponent {
   isRunning = input<boolean>(false);
-  selectedModel = input<'gemini-3.8-flash-live-preview' | 'gemini-3.1-flash-live-preview'>('gemini-3.8-flash-live-preview');
+  selectedModel = input<'gemini-4-live' | 'gemini-3.1-flash-live-preview'>('gemini-4-live');
   presetPrompts = input<PresetPrompt[]>([]);
   summaryResponse = input<string>('');
 
-  modelChange = output<'gemini-3.8-flash-live-preview' | 'gemini-3.1-flash-live-preview'>();
+  modelChange = output<'gemini-4-live' | 'gemini-3.1-flash-live-preview'>();
   runPrompt = output<string>();
   clear = output<void>();
 

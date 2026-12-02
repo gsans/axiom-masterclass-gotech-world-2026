@@ -31,7 +31,7 @@ import { MarkdownPipe } from './markdown.pipe';
       <!-- Top Console Toolbar (Adapted from gsans/gemini-3-live-angular side-panel indicators) -->
       <div class="logger-toolbar">
         <div class="logger-toolbar-left">
-          <span class="console-title">Gemini 3.8 Live console</span>
+          <span class="console-title">Gemini 4 Live console</span>
           <div
             class="streaming-indicator"
             [class.connected]="liveAudio.connectionState() === 'CONNECTED'"
@@ -109,8 +109,8 @@ import { MarkdownPipe } from './markdown.pipe';
           type="text"
           [(ngModel)]="debugPrompt"
           (keydown.enter)="sendDebugPrompt()"
-          placeholder="Send live debug text or narration cue to Gemini 3.8 Live (Enter to send)..."
-          aria-label="Send live debug text or narration cue to Gemini 3.8 Live"
+          placeholder="Send live debug text or narration cue to Gemini 4 Live (Enter to send)..."
+          aria-label="Send live debug text or narration cue to Gemini 4 Live"
           class="debug-input"
         />
         <button

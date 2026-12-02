@@ -78,8 +78,8 @@
       <span class="label">
         {{
           screenCaptureService.isStreamingSignal()
-            ? 'Sharing screen with Gemini 3.8 Live'
-            : 'Sharing webcam with Gemini 3.8 Live'
+            ? 'Sharing screen with Gemini 4 Live'
+            : 'Sharing webcam with Gemini 4 Live'
         }}
       </span>
       <button
@@ -851,7 +851,7 @@
       ></app-audio-pulse>
 
       <div class="dock-state">
-        <b>Gemini 3.8 Live</b>
+        <b>Gemini 4 Live</b>
         <small>{{ isGeminiLiveConnected() ? 'CONNECTED' : isGeminiLiveConnecting() ? 'CONNECTING...' : 'OFFLINE' }}</small>
       </div>
 
@@ -907,8 +907,8 @@
           [class.on]="screenCaptureService.isStreamingSignal()"
           (click)="toggleScreenCaptureStream()"
           [attr.aria-pressed]="screenCaptureService.isStreamingSignal()"
-          title="Share Screen with Gemini 3.8 Live"
-          aria-label="Share Screen with Gemini 3.8 Live"
+          title="Share Screen with Gemini 4 Live"
+          aria-label="Share Screen with Gemini 4 Live"
         >
           <svg class="i"><use href="#i-monitor" /></svg>
         </button>
@@ -918,8 +918,8 @@
           [class.on]="webcamService.isStreamingSignal()"
           (click)="toggleWebCamStream()"
           [attr.aria-pressed]="webcamService.isStreamingSignal()"
-          title="Share Webcam with Gemini 3.8 Live"
-          aria-label="Share Webcam with Gemini 3.8 Live"
+          title="Share Webcam with Gemini 4 Live"
+          aria-label="Share Webcam with Gemini 4 Live"
         >
           <svg class="i"><use href="#i-video" /></svg>
         </button>
