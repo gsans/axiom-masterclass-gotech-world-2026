@@ -2,6 +2,10 @@
 
 The closing demo from the Axiom Masterclass at GoTech World 2026. A coding agent works on a throwaway repo in its own Git worktree. Every change goes through a human gate, deterministic checks and an independent AI reviewer before it can be merged. You drive it from Mission Control by clicking or by voice.
 
+https://github.com/user-attachments/assets/58a79770-ddd2-405b-9d8f-df2fbfc2488b
+
+In this one-minute run, I approve an unsafe change and the checks still block it. Recorded with Gemini 3.8 Live; the app now uses Gemini 4 Live.
+
 It's a proof of concept for teaching, not a product. It only works on the `sample-repo` folder it creates for itself.
 
 ## What you need

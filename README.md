@@ -4,6 +4,12 @@
 
 **Hub:** [linktr.ee/build_with_ai](https://linktr.ee/build_with_ai)
 
+## Mission Control in one minute
+
+https://github.com/user-attachments/assets/58a79770-ddd2-405b-9d8f-df2fbfc2488b
+
+I approve an unsafe change, and the checks still block it: the rules are in code, so neither the agent nor my approval can override them. Recorded with Gemini 3.8 Live; the app now uses Gemini 4 Live. [Run it yourself](./mission-control/README.md).
+
 ## Before Tuesday: 3 steps (~15 min)
 
 ### 1. Install Antigravity IDE
