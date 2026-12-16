@@ -56,4 +56,4 @@ if (!res.ok) {
 
 const text = body?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
 if (!text) fail(busy(`${model} returned an empty reply.`));
-console.log(`✅ Ready for Tuesday — Node v${process.versions.node} | ${model}: ${text}`);
+console.log(`✅ Ready for labs — Node v${process.versions.node} | ${model}: ${text}`);

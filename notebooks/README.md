@@ -1,6 +1,6 @@
 # Reference Notebooks (Read-Only in Antigravity IDE)
 
-Open directly in Antigravity IDE during each block:
+Open them in Antigravity IDE. They follow the four blocks of the masterclass:
 
 * **Block 1**: `01-b1-adk-first-agent-and-runner.ipynb`, `02-b1-managed-agents-antigravity.ipynb`
 * **Block 2**: `03-b2-adk-sequential-parallel-loop.ipynb`

@@ -14,7 +14,7 @@ It's a proof of concept for teaching, not a product. It only works on the `sampl
 * Python 3.10 or newer
 * [uv](https://docs.astral.sh/uv/getting-started/installation/) (recommended) or pip
 * Chrome, if you want to try voice
-* A Google AI Studio key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey). Workshop attendees can reuse the key from the labs.
+* A Google AI Studio key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey). You can reuse the key from the labs.
 
 It runs on macOS, Linux and Windows. On Windows, run the commands in **Git Bash**, which comes with Git.
 

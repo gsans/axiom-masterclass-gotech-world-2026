@@ -8,7 +8,7 @@ Try: `How do MCP and A2A differ?`
 
 Done when the State tab shows `research_plan`, `research_notes` and `final_report`, and the report is Markdown with a Sources list. Search results are mocked, so sources start with `mock://`.
 
-Stuck? Don't worry: the full solution is published after the exercise, so you can `git pull` and carry on.
+Stuck? The full solution is in [`04-deep-research-solution`](../04-deep-research-solution).
 
 ## Optional task
 
