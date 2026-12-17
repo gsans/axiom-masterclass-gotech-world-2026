@@ -85,7 +85,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
   // ============================================================================
   // NgRx Store Signal Selectors (`store.selectSignal`)
-  // Adapted from https://github.com/gsans/gemini-3-live-angular NgRx Store pattern
+  // Adapted from https://github.com/gsans/gemini-live-angular NgRx Store pattern
   // ============================================================================
   whiteboardPlan = this.store.selectSignal(factoryFeature.selectWhiteboardPlan);
   whiteboardScanning = this.store.selectSignal(factoryFeature.selectWhiteboardScanning);

@@ -1,5 +1,5 @@
 /**
- * WebcamService (adapted from `gsans/gemini-3-live-angular/src/gemini/webcam.service.ts`).
+ * WebcamService (adapted from `gsans/gemini-live-angular/src/gemini/webcam.service.ts`).
  *
  * Manages `navigator.mediaDevices.getUserMedia({ video: true })` stream lifecycle,
  * track-ended listener cleanup, and both RxJS (`stream$`, `isStreaming$`) and Angular Signal (`isStreamingSignal`) state.

@@ -1,7 +1,7 @@
 /**
  * NgRx Logger Feature Reducer (`loggerFeature`).
  *
- * Adapted from https://github.com/gsans/gemini-3-live-angular/blob/js-genai/src/app/logging/logger-reducer.ts
+ * Adapted from https://github.com/gsans/gemini-live-angular/blob/js-genai/src/app/logging/logger-reducer.ts
  * Coalesces consecutive identical `(type, message)` frames with a `count` badge and caps length at `maxLogs`.
  */
 

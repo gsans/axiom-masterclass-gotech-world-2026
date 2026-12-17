@@ -11,7 +11,7 @@ export const appConfig: ApplicationConfig = {
     provideA2Ui(() => ({
       catalogs: [new BasicCatalog()],
     })),
-    // NgRx Root Store + Redux DevTools (adapted from gsans/gemini-3-live-angular/src/app/app.config.ts)
+    // NgRx Root Store + Redux DevTools (adapted from gsans/gemini-live-angular/src/app/app.config.ts)
     provideStore({
       logger: loggerFeature.reducer,
       factory: factoryFeature.reducer,

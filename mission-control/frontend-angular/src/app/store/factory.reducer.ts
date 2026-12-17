@@ -2,7 +2,7 @@
  * NgRx Feature Reducer (`factoryFeature`) for Axiom Mission Control.
  *
  * Follows the `createFeature` + `createReducer` + `extraSelectors` pattern from
- * https://github.com/gsans/gemini-3-live-angular/blob/js-genai/src/app/logging/logger-reducer.ts
+ * https://github.com/gsans/gemini-live-angular/blob/js-genai/src/app/logging/logger-reducer.ts
  */
 
 import { createFeature, createReducer, createSelector, on } from '@ngrx/store';

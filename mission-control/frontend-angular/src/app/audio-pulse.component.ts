@@ -1,7 +1,7 @@
 /**
  * Real-time 3-bar Audio Pulse Visualizer for Gemini 4 Live.
  *
- * Adapted from https://github.com/gsans/gemini-3-live-angular (`src/app/audio-pulse/audio-pulse.component.ts`):
+ * Adapted from https://github.com/gsans/gemini-live-angular (`src/app/audio-pulse/audio-pulse.component.ts`):
  *  - Renders 3 vertical pill bars driven by RMS volume (`[volume]`) and connection state (`[active]`).
  *  - Uses compositor-friendly `scaleY` transforms and respects `@media (prefers-reduced-motion: reduce)`.
  */
@@ -92,7 +92,7 @@ export class AudioPulseComponent {
 
   /**
    * Maps RMS volume (0.0 -> 1.0) to a vertical scale factor between 0.22 (4px) and 1.0 (18px),
-   * matching the center-weighted sensitivity `(i === 1 ? 400 : 60)` from `gsans/gemini-3-live-angular`.
+   * matching the center-weighted sensitivity `(i === 1 ? 400 : 60)` from `gsans/gemini-live-angular`.
    */
   getBarScale(index: number): number {
     if (!this.active) return 0.22;

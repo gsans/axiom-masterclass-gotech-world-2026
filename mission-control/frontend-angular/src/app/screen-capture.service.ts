@@ -1,5 +1,5 @@
 /**
- * ScreenCaptureService (adapted from `gsans/gemini-3-live-angular/src/gemini/screen-capture.service.ts`).
+ * ScreenCaptureService (adapted from `gsans/gemini-live-angular/src/gemini/screen-capture.service.ts`).
  *
  * Manages `navigator.mediaDevices.getDisplayMedia({ video: true })` stream lifecycle,
  * track-ended listener cleanup, and both RxJS (`stream$`, `isStreaming$`) and Angular Signal (`isStreamingSignal`) state.

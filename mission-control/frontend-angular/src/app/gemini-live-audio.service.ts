@@ -6,7 +6,7 @@
  *     - `pcm-recorder-processor.js` (16kHz PCM Int16 mic capture with echoCancellation + noiseSuppression, AGC off)
  *     - `pcm-player-processor.js` (24kHz PCM ring-buffer playback with click-free exponential gain ramp mute)
  *     - WebSocket setup handshake, base64 PCM decoding, and GoAway session rotation
- *  2. `gsans/gemini-3-live-angular`:
+ *  2. `gsans/gemini-live-angular`:
  *     - Real-time RMS volume metering (`worklet.vol-meter.ts` formula `Math.sqrt(sum / samples.length)` with `0.7` decay)
  *       driving `<app-audio-pulse>` (`volume` signal)
  *     - Immediate barge-in interruption handling (`msg.interrupted` -> `endOfAudio` flush)
@@ -74,7 +74,7 @@ export class GeminiLiveAudioService {
   outputMuted = signal<boolean>(false);
   /** Toggle to enable/disable spoken narration of main Mission Control actions and responses. */
   narrationEnabled = signal<boolean>(true);
-  /** Real-time smoothed RMS volume (0.0 -> 1.0) for `<app-audio-pulse>` (from `gsans/gemini-3-live-angular`). */
+  /** Real-time smoothed RMS volume (0.0 -> 1.0) for `<app-audio-pulse>` (from `gsans/gemini-live-angular`). */
   volume = signal<number>(0);
   lastInputTranscript = signal<string>('');
   lastOutputTranscript = signal<string>('');
@@ -170,7 +170,7 @@ export class GeminiLiveAudioService {
           });
         }
 
-        // Handle barge-in interruption (ported from `gsans/gemini-3-live-angular`):
+        // Handle barge-in interruption (ported from `gsans/gemini-live-angular`):
         // Immediately stop 24kHz audio playback and flush buffered transcripts when the user interrupts.
         if (msg.interrupted) {
           this.playerNode?.port.postMessage({ command: 'endOfAudio' });
@@ -273,7 +273,7 @@ export class GeminiLiveAudioService {
 
   /**
    * Sends realtime media chunks (e.g. `image/jpeg` frames from Screen Capture or Webcam)
-   * over the active Gemini 4 Live WebSocket (`gsans/gemini-3-live-angular` pattern).
+   * over the active Gemini 4 Live WebSocket (`gsans/gemini-live-angular` pattern).
    */
   sendRealtimeInput(chunks: Array<{ mimeType: string; data: string }>): void {
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN || !chunks.length) return;
@@ -419,7 +419,7 @@ export class GeminiLiveAudioService {
   }
 
   /**
-   * Computes RMS volume with 0.7 smoothing decay (ported from `gsans/gemini-3-live-angular/src/gemini/worklet.vol-meter.ts`).
+   * Computes RMS volume with 0.7 smoothing decay (ported from `gsans/gemini-live-angular/src/gemini/worklet.vol-meter.ts`).
    */
   private updateVolumeFromFloat32(samples: Float32Array): void {
     if (!samples || samples.length === 0) return;

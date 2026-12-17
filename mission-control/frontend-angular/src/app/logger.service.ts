@@ -1,7 +1,7 @@
 /**
  * NgRx Store-Backed Structured Streaming Logger Service for Gemini 4 Live & Mission Control.
  *
- * Adapted from https://github.com/gsans/gemini-3-live-angular/blob/js-genai/src/app/logging/logger.service.ts:
+ * Adapted from https://github.com/gsans/gemini-live-angular/blob/js-genai/src/app/logging/logger.service.ts:
  *  - `src/app/logging/logger-actions.ts` (`LoggerActions`)
  *  - `src/app/logging/logger-reducer.ts` (`loggerFeature` reducer + selectors)
  *  - `src/app/logging/logger.service.ts` (`store.select(...)` & `store.selectSignal(...)` facade)
@@ -26,7 +26,7 @@ export interface StreamingLog {
 export class LoggerService {
   private readonly store = inject(Store);
 
-  // Observable selectors matching gsans/gemini-3-live-angular/src/app/logging/logger.service.ts
+  // Observable selectors matching gsans/gemini-live-angular/src/app/logging/logger.service.ts
   readonly logs$: Observable<StreamingLog[]> = this.store.select(loggerFeature.selectLogs);
   readonly maxLogs$: Observable<number> = this.store.select(loggerFeature.selectMaxLogs);
 

@@ -1,7 +1,7 @@
 /**
  * NgRx Logger Action Group (`LoggerActions`).
  *
- * Adapted from https://github.com/gsans/gemini-3-live-angular/blob/js-genai/src/app/logging/logger-actions.ts
+ * Adapted from https://github.com/gsans/gemini-live-angular/blob/js-genai/src/app/logging/logger-actions.ts
  */
 
 import { createActionGroup, emptyProps, props } from '@ngrx/store';

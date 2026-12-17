@@ -126,7 +126,7 @@ To use a real Claude agent, add `ANTHROPIC_API_KEY` to `.env` and restart the ba
 For the full picture, with versions, the gate, AG-UI events, the voice bridge and the checks, read [TECH-STACK.md](./TECH-STACK.md).
 
 * `backend/`: FastAPI. `server.py` runs the jobs and streams AG-UI events, `worktree_harness.py` holds the worktrees, checks and reviewer, and `gemini_live_bridge.py` handles voice.
-* `frontend-angular/`: Angular 21 with NgRx. Live audio is adapted from [gsans/gemini-3-live-angular](https://github.com/gsans/gemini-3-live-angular).
+* `frontend-angular/`: Angular 21 with NgRx. Live audio is adapted from [gsans/gemini-live-angular](https://github.com/gsans/gemini-live-angular).
 * `scripts/make-sample-repo.sh`: creates `sample-repo`, the only code the agent touches. Worktrees go in `.factory-worktrees`. Both are ignored by Git.
 
 Don't point `TARGET_REPO_PATH` at real code. Keep your keys in `.env`, which Git ignores.

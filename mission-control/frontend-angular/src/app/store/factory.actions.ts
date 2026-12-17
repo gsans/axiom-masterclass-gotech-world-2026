@@ -1,7 +1,7 @@
 /**
  * NgRx Action Groups for Axiom Mission Control (`FactoryActions`, `WhiteboardActions`, `ToolboxActions`).
  *
- * Follows the `createActionGroup` pattern from https://github.com/gsans/gemini-3-live-angular/blob/js-genai/src/app/logging/logger-actions.ts
+ * Follows the `createActionGroup` pattern from https://github.com/gsans/gemini-live-angular/blob/js-genai/src/app/logging/logger-actions.ts
  */
 
 import { createActionGroup, emptyProps, props } from '@ngrx/store';

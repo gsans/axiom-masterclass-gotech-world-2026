@@ -1,7 +1,7 @@
 /**
  * Live Debugging Console & Structured Logger Component (`<app-logger>`).
  *
- * Adapted from https://github.com/gsans/gemini-3-live-angular:
+ * Adapted from https://github.com/gsans/gemini-live-angular:
  *  - `src/app/logger/logger.component.{ts,html,css}`
  *  - `src/app/side-panel/side-panel.component.{ts,html}`
  *
@@ -28,7 +28,7 @@ import { MarkdownPipe } from './markdown.pipe';
   imports: [CommonModule, FormsModule, MarkdownPipe],
   template: `
     <div class="logger-console">
-      <!-- Top Console Toolbar (Adapted from gsans/gemini-3-live-angular side-panel indicators) -->
+      <!-- Top Console Toolbar (Adapted from gsans/gemini-live-angular side-panel indicators) -->
       <div class="logger-toolbar">
         <div class="logger-toolbar-left">
           <span class="console-title">Gemini 4 Live console</span>
@@ -58,7 +58,7 @@ import { MarkdownPipe } from './markdown.pipe';
         </div>
       </div>
 
-      <!-- Scrollable Log List (Adapted from gsans/gemini-3-live-angular logger.component.html) -->
+      <!-- Scrollable Log List (Adapted from gsans/gemini-live-angular logger.component.html) -->
       <div #scrollContainer class="logger-list-container">
         @if (logger.filteredLogs().length === 0) {
           <div class="logger-empty">
@@ -103,7 +103,7 @@ import { MarkdownPipe } from './markdown.pipe';
         }
       </div>
 
-      <!-- Bottom Live Debug Prompt Bar (Adapted from gsans/gemini-3-live-angular side-panel input-container) -->
+      <!-- Bottom Live Debug Prompt Bar (Adapted from gsans/gemini-live-angular side-panel input-container) -->
       <div class="logger-input-bar">
         <input
           type="text"
